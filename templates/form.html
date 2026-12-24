@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ "Edit" if sid else "Add" }} student</h3>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="card card-body">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <label class="form-label">Roll number</label>
+  <input class="form-control mb-2" name="roll" maxlength="20" value="{{ s.get('roll', '') }}" required>
+  <label class="form-label">Student name</label>
+  <input class="form-control mb-2" name="name" maxlength="60" value="{{ s.get('name', '') }}" required>
+  {% for key, f in fields.items() %}
+    <label class="form-label">{{ f[0] }}</label>
+    <input class="form-control mb-2" type="number" step="any" min="0" max="{{ f[1] }}"
+           name="{{ key }}" value="{{ s.get(key, '') }}" required>
+  {% endfor %}
+  <button class="btn btn-primary">Save and predict</button>
+</form>
+{% endblock %}
